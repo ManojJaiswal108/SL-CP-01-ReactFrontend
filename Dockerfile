@@ -1,15 +1,18 @@
 FROM node:18
 
 ENV HOME=/home/app
-
-COPY package.json $HOME/node_docker/
+ENV HOST=0.0.0.0
 
 WORKDIR $HOME/node_docker
 
-RUN npm install --silent --progress=false
+COPY package*.json ./
 
-COPY . $HOME/node_docker
+RUN npm install --legacy-peer-deps --progress=false 
+
+COPY . .
 
 EXPOSE 3000
 
 CMD ["npm", "start"]
+
+
