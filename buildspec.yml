@@ -4,7 +4,7 @@ phases:
   pre_build:
     commands:
       - echo Logging in to DockerHub...
-      - docker login -u $DOCKERHUB_USER -p $DOCKERHUB_PASS
+      - docker login -u $DOCKERHUB_USER -p $DOCKERHUB_PASSWORD
       - REPOSITORY_URI="docker.io/manojjaiswal108/frontend"
       - CONTAINER_NAME="frontend-container"
       - IMAGE_TAG="latest"
